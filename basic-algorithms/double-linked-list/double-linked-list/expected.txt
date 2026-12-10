@@ -1,0 +1,10 @@
+10
+tail 5
+sum 15
+removeBegin 4
+removeBegin 3
+sum 8
+removeBegin 2
+removeBegin 1
+removeBegin 5
+empty yes

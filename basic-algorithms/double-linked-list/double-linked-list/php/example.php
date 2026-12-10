@@ -1,0 +1,103 @@
+<?php
+
+class DoublyLinkedListNode
+{
+    public function __construct(
+        public $value,
+        public $previous,
+        public $next,
+    ) {}
+}
+
+class DoublyLinkedList
+{
+    public $head = null;
+
+    public $tail = null;
+
+    public function insertBegin($value)
+    {
+        if ($this->head == null) {
+            $node = new DoublyLinkedListNode($value, null, null);
+            $this->head = $node;
+            $this->tail = $node;
+        } else {
+            $node = new DoublyLinkedListNode($value, null, $this->head);
+            $this->head->previous = $node;
+            $this->head = $node;
+        }
+    }
+
+    public function insertEnd($value)
+    {
+        if ($this->tail == null) {
+            $node = new DoublyLinkedListNode($value, null, null);
+            $this->tail = $node;
+            $this->head = $node;
+        } else {
+            $node = new DoublyLinkedListNode($value, $this->tail, null);
+            $this->tail->next = $node;
+            $this->tail = $node;
+        }
+    }
+
+    public function removeBegin()
+    {
+        if ($this->head == null) {
+            return null;
+        }
+
+        $result = $this->head->value;
+
+        if ($this->head == $this->tail) {
+            $this->head = null;
+            $this->tail = null;
+        } else {
+            $this->head = $this->head->next;
+            $this->head->previous = null;
+        }
+
+        return $result;
+    }
+
+    public function fore()
+    {
+        $current = $this->head;
+
+        while ($current !== null) {
+            yield $current->value;
+            $current = $current->next;
+        }
+    }
+}
+
+function sum($items)
+{
+    $result = 0;
+
+    foreach ($items as $item) {
+        $result = $result + $item;
+    }
+
+    return $result;
+}
+
+$list = new DoublyLinkedList();
+$list->insertBegin(1);
+$list->insertBegin(2);
+$list->insertBegin(3);
+$list->insertBegin(4);
+
+print_r(sum($list->fore())); // => 10
+echo "\n";
+
+$list->insertEnd(5);
+echo "tail {$list->tail->value}\n";
+echo 'sum ', sum($list->fore()), "\n";
+echo "removeBegin {$list->removeBegin()}\n";
+echo "removeBegin {$list->removeBegin()}\n";
+echo 'sum ', sum($list->fore()), "\n";
+echo "removeBegin {$list->removeBegin()}\n";
+echo "removeBegin {$list->removeBegin()}\n";
+echo "removeBegin {$list->removeBegin()}\n";
+echo 'empty ', $list->head == null && $list->tail == null ? 'yes' : 'no', "\n";

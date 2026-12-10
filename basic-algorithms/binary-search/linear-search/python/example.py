@@ -1,0 +1,12 @@
+stop_words = ["ее", "на", "по", "со", "же", "браво", "всего", "я", "итого"]
+
+
+def is_stop_word(stop_words, candidate):
+    for i in range(len(stop_words)):
+        if stop_words[i] == candidate:
+            return True
+    return False
+
+
+print(str(is_stop_word(stop_words, "итого")).lower())
+print(str(is_stop_word(stop_words, "привет")).lower())

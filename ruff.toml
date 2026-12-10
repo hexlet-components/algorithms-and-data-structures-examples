@@ -1,0 +1,11 @@
+# Правила те же, что у ruff.toml в hexlet-exercise-kit: им проверяется код
+# python в уроках и код студента в практиках.
+[format]
+quote-style = "double"
+
+[lint]
+preview = true
+select = ["E", "F", "C90", "W"]
+
+[lint.mccabe]
+max-complexity = 6

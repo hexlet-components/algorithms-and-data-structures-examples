@@ -1,0 +1,15 @@
+version = "1"
+php-version = "8.5"
+
+# Функции и переменные в коде Хекслета пишутся в camelCase, линтер по умолчанию
+# требует подчёркивания.
+[linter.rules.function-name]
+camel = true
+
+# Код примеров перенесён из уроков дословно. Уроки не пишут declare(strict_types=1)
+# и передают числа позиционно, как студент на этом этапе курса.
+[linter.rules.strict-types]
+enabled = false
+
+[linter.rules.literal-named-argument]
+enabled = false

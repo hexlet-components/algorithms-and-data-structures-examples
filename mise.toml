@@ -1,18 +1,47 @@
+# Бэкенд dotnet: (csharpier) mise считает экспериментальным и без флага не ставит.
+[settings]
+experimental = true
+
 [tools]
 betterleaks = "latest"
 hk = "2"
 jactionlint = "latest"
 lychee = "latest"
-node = "26"
 "npm:@commitlint/cli" = "latest"
 "npm:@commitlint/config-conventional" = "latest"
 pkl = "latest"
 rumdl = "latest"
+shellcheck = "latest"
 typos = "latest"
 
+# Языки примеров. PHP mise собирает из исходников, поэтому в CI его ставит
+# setup-php, а локально берётся php хоста.
+node = "26"
+python = "3.14"
+java = "temurin-25"
+go = "latest"
+ruby = "4.0"
+dotnet = "10"
+
+# Форматтеры те же и с теми же настройками, которыми кит форматирует блоки кода
+# в уроках, поэтому код урока проходит проверку без переформатирования.
+"npm:oxfmt" = "latest"
+"npm:oxlint" = "latest"
+ruff = "latest"
+mago = "latest"
+"github:google/google-java-format" = { version = "latest", asset_pattern = "google-java-format_{% if os() == 'macos' %}darwin{% else %}{{ os() }}{% endif %}-{% if arch() == 'x64' %}x86-64{% else %}{{ arch() }}{% endif %}" }
+golangci-lint = "latest"
+"gem:rubocop" = "latest"
+"dotnet:csharpier" = "latest"
+
+# Задачи проекта живут здесь, Makefile только проксирует make <задача> в mise run.
 [tasks.setup]
-description = "Поставить зависимости и git-хуки"
+description = "Поставить git-хуки"
 run = ["hk install"]
+
+[tasks.test]
+description = "Запустить примеры и сверить вывод с expected.txt, языки можно перечислить: mise run test python go"
+run = "bin/check-examples.sh"
 
 [tasks.check]
 description = "Все проверки, тот же набор, что гоняет CI"

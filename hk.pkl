@@ -3,15 +3,74 @@
 amends "package://github.com/jdx/hk/releases/download/v2.8.1/hk@2.8.1#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.8.1/hk@2.8.1#/Builtins.pkl"
 
-// Быстрые проверки идут на каждый коммит. Сеть и долгие шаги вынесены в all:
-// их гоняют check, pre-push и CI.
+// Форматтеры совпадают с теми, которыми кит форматирует блоки кода в уроках
+// (`[code-block-tools]` в .rumdl.toml кита), и работают с дефолтными
+// настройками, как там. Поэтому код, перенесённый из урока дословно, проходит
+// проверку формата, а правка формата здесь означает расхождение с уроком.
 local fast = new Mapping<String, Step> {
+  ["oxfmt"] {
+    glob = List("**/*.js")
+    check = "oxfmt --check {{files}}"
+    fix = "oxfmt {{files}}"
+  }
+  ["oxlint"] {
+    glob = List("**/*.js")
+    check = "oxlint {{files}}"
+  }
+  ["ruff-format"] {
+    glob = List("**/*.py")
+    check = "ruff format --check {{files}}"
+    fix = "ruff format {{files}}"
+  }
+  ["ruff"] {
+    glob = List("**/*.py")
+    check = "ruff check {{files}}"
+    fix = "ruff check --fix {{files}}"
+  }
+  ["mago-format"] {
+    glob = List("**/*.php")
+    check = "mago fmt --check {{files}}"
+    fix = "mago fmt {{files}}"
+  }
+  ["mago-lint"] {
+    glob = List("**/*.php")
+    check = "mago lint {{files}}"
+  }
+  ["google-java-format"] {
+    glob = List("**/*.java")
+    check = "google-java-format --aosp --dry-run --set-exit-if-changed {{files}}"
+    fix = "google-java-format --aosp --replace {{files}}"
+  }
+  ["gofmt"] {
+    glob = List("**/*.go")
+    check = "test -z \"$(gofmt -l {{files}})\" || { gofmt -l {{files}}; exit 1; }"
+    fix = "gofmt -w {{files}}"
+  }
+  ["rubocop"] {
+    glob = List("**/*.rb")
+    check = "rubocop --force-exclusion {{files}}"
+    fix = "rubocop --force-exclusion -a {{files}}"
+  }
+  ["csharpier"] {
+    glob = List("**/*.cs")
+    check = "csharpier check {{files}}"
+    fix = "csharpier format {{files}}"
+  }
+  ["shellcheck"] {
+    glob = List("**/*.sh")
+    check = "shellcheck {{files}}"
+  }
   ["rumdl"] = Builtins.rumdl
   ["typos"] = Builtins.typos
   ["jactionlint"] = Builtins.jactionlint
 }
 
 local all = (fast) {
+  // Каждый пример на Go это свой пакет main, golangci-lint проходит все сразу.
+  ["golangci-lint"] {
+    glob = List("**/*.go", "go.mod")
+    check = "golangci-lint run ./..."
+  }
   ["lychee"] {
     glob = List("**/*.md")
     check = "lychee --config lychee.toml --no-progress {{files}}"

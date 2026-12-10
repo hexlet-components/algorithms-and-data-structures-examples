@@ -1,0 +1,63 @@
+name: CI
+
+# Запуск примеров и сверка вывода с expected.txt (bin/check-examples.sh).
+# Матрица по языку: каждый job ставит только свой рантайм и краснеет отдельно.
+# Скрипт зовётся напрямую, без mise run, потому что mise run доставил бы весь
+# тулинг из mise.toml. Линтеры стеков идут шагами hk и запускаются в check.yml.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: javascript
+            tool: node
+          - language: python
+            tool: python
+          - language: php
+          - language: java
+            tool: java
+          - language: go
+            tool: go
+          - language: ruby
+            tool: ruby
+          - language: csharp
+            tool: dotnet
+    name: examples (${{ matrix.language }})
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # PHP mise собирает из исходников, поэтому его ставит setup-php.
+      - if: matrix.language == 'php'
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      - if: matrix.tool
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          install_args: ${{ matrix.tool }}
+
+      - run: bin/check-examples.sh ${{ matrix.language }}

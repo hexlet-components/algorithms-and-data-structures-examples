@@ -13,3 +13,24 @@ enabled = false
 
 [linter.rules.literal-named-argument]
 enabled = false
+
+# Phpdoc с типами элементов (`@param list<int>`) в примерах не пишется: урок
+# учит алгоритму, а блок из трёх строк над каждой функцией его заслоняет. Без
+# phpdoc элемент массива и значение узла списка для анализатора имеют тип
+# mixed, поэтому правила про mixed отключены. Типы сигнатур, работа с null и
+# вызовы методов проверяются по-прежнему, а результат примера сверяет запуск.
+# invalid-array-index отключён из-за ложной находки: анализатор не выводит,
+# что strpos по строке '([{' возвращает индекс от 0 до 2.
+[analyzer]
+ignore = [
+  "mixed-assignment",
+  "mixed-operand",
+  "mixed-property-access",
+  "mixed-return-statement",
+  "mixed-array-access",
+  "mixed-argument",
+  "mixed-method-access",
+  "mixed-array-index",
+  "less-specific-nested-argument-type",
+  "invalid-array-index",
+]

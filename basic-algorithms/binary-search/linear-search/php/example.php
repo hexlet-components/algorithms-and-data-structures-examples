@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 $stopWords = ['ее', 'на', 'по', 'со', 'же', 'браво', 'всего', 'я', 'итого'];
 
-/**
- * @param list<string> $stopWords
- */
 function isStopWord(array $stopWords, string $candidate): bool
 {
     foreach ($stopWords as $word) {

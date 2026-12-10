@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * @param list<int> $items
- */
 function selectionSort(array &$items): void
 {
     for ($i = 0; $i < (count($items) - 1); $i++) {

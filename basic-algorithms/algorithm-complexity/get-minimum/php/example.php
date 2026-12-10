@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * @param list<int> $items
- */
 function getMinimum(array $items): int
 {
     $minimum = $items[0];

@@ -20,10 +20,7 @@ class Stack
 
     public function pop(): ?int
     {
-        /** @var int|null $value */
-        $value = $this->items->remove();
-
-        return $value;
+        return $this->items->remove();
     }
 
     public function isEmpty(): bool

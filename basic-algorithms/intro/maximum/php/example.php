@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * @param non-empty-list<int> $values
- */
 function maximum(array $values): int
 {
     $best = $values[0];

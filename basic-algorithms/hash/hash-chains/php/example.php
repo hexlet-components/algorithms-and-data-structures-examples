@@ -4,12 +4,8 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/LinkedList.php';
 
-/** @var list<?LinkedList> $capitals */
 $capitals = array_fill(0, 100, null);
 
-/**
- * @param list<?LinkedList> $capitals
- */
 function setCapital(int $year, string $city, array &$capitals): void
 {
     $index = $year % count($capitals);
@@ -20,9 +16,6 @@ function setCapital(int $year, string $city, array &$capitals): void
     $capitals[$index]->append(['key' => $year, 'value' => $city]);
 }
 
-/**
- * @param list<?LinkedList> $capitals
- */
 function getCapital(array $capitals, int $year): ?string
 {
     $index = $year % count($capitals);
@@ -31,7 +24,6 @@ function getCapital(array $capitals, int $year): ?string
     }
 
     for ($node = $capitals[$index]->head; $node !== null; $node = $node->next) {
-        /** @var array{key: int, value: string} $pair */
         $pair = $node->value;
         if ($pair['key'] === $year) {
             return $pair['value'];

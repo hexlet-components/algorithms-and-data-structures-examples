@@ -11,9 +11,6 @@ class DemoEntry
     ) {}
 }
 
-/**
- * @param list<?DemoEntry> $buckets
- */
 function lookup(array $buckets, int $key): string
 {
     $current = $buckets[$key % count($buckets)];

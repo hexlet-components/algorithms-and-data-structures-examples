@@ -63,9 +63,6 @@ class DoublyLinkedList
         return $result;
     }
 
-    /**
-     * @return Generator<int>
-     */
     public function fore(): Generator
     {
         $current = $this->head;
@@ -77,9 +74,6 @@ class DoublyLinkedList
     }
 }
 
-/**
- * @param iterable<int> $items
- */
 function sum(iterable $items): int
 {
     $result = 0;

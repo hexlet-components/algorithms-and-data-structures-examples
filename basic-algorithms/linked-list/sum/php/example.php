@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * @param list<int> $items
- */
 function sum(array $items): int
 {
     $result = 0;

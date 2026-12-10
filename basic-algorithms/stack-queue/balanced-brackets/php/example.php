@@ -5,7 +5,6 @@ declare(strict_types=1);
 function balanced(string $text): bool
 {
     $stack = [];
-    /** @var non-empty-string $opening */
     $opening = '([{';
     $closing = ')]}';
     foreach (str_split($text) as $character) {

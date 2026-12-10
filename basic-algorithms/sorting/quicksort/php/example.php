@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * @param list<int> $items
- */
 function partition(array &$items, int $left, int $right, int $pivot): int
 {
     while (true) {
@@ -29,9 +26,6 @@ function partition(array &$items, int $left, int $right, int $pivot): int
     }
 }
 
-/**
- * @param list<int> $items
- */
 function mySort(array &$items, int $left, int $right): void
 {
     $length = $right - $left + 1;
@@ -47,9 +41,6 @@ function mySort(array &$items, int $left, int $right): void
     mySort($items, $splitIndex, $right);
 }
 
-/**
- * @param list<int> $items
- */
 function quicksort(array &$items): void
 {
     mySort($items, 0, count($items) - 1);

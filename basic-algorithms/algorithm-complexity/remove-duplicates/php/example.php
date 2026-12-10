@@ -2,11 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * @param list<int> $items
- *
- * @return list<int>
- */
 function removeDuplicates(array $items): array
 {
     // множества как типа в php нет, его роль играет массив с ключами-значениями

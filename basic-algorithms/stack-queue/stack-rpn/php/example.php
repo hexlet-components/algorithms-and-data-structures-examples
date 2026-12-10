@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 class Stack
 {
-    /** @var list<float> */
     public array $items = [];
 
     public function push(float $value): void

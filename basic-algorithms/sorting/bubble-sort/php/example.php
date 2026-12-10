@@ -2,9 +2,6 @@
 
 declare(strict_types=1);
 
-/**
- * @param list<int> $items
- */
 function bubbleSort(array &$items): void
 {
     for ($limit = count($items) - 1; $limit > 0; $limit -= 1) {

@@ -20,9 +20,6 @@ $capitals[1872 % 100] = 'Будапешт';
 $capitals[856 % 100] = 'Мадрид';
 $capitals[1147 % 100] = 'Москва';
 
-/**
- * @param list<?string> $capitals
- */
 function getCity(array $capitals, int $year): ?string
 {
     return $capitals[$year % 100];

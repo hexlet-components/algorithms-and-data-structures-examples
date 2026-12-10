@@ -6,7 +6,6 @@ require_once __DIR__ . '/LinkedList.php';
 
 class Hash
 {
-    /** @var list<?LinkedList> */
     public array $table;
     public int $count;
 
@@ -31,9 +30,6 @@ class Hash
         return $result;
     }
 
-    /**
-     * @param list<?LinkedList> $table
-     */
     public function calculateIndex(array $table, string $key): int
     {
         return $this->hash($key) % count($table);
@@ -52,7 +48,6 @@ class Hash
                         continue;
                     }
                     for ($node = $list->head; $node !== null; $node = $node->next) {
-                        /** @var array{key: string, value: int} $pair */
                         $pair = $node->value;
                         $newIndex = $this->calculateIndex($newTable, $pair['key']);
                         if (!isset($newTable[$newIndex])) {
@@ -78,10 +73,8 @@ class Hash
         }
 
         for ($node = $this->table[$index]->head; $node !== null; $node = $node->next) {
-            /** @var array{key: string, value: int} $pair */
-            $pair = $node->value;
-            if ($pair['key'] === $key) {
-                $node->value = ['key' => $key, 'value' => $value];
+            if ($node->value['key'] === $key) {
+                $node->value['value'] = $value;
                 return;
             }
         }
@@ -101,7 +94,6 @@ class Hash
         }
 
         for ($node = $this->table[$index]->head; $node !== null; $node = $node->next) {
-            /** @var array{key: string, value: int} $pair */
             $pair = $node->value;
             if ($pair['key'] === $key) {
                 return $pair['value'];

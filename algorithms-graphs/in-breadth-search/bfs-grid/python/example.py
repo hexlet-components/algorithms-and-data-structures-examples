@@ -63,4 +63,4 @@ map = [
 
 path = bfs(map, 5, 3, 2, 6)
 assert path is not None
-print(len(path))
+print(" ".join(path))

@@ -58,4 +58,4 @@ const map = [
   [0, 0, 0, 0, 0, 0, 0, 0],
 ];
 
-console.log(bfs(map, 5, 3, 2, 6).length);
+console.log(bfs(map, 5, 3, 2, 6).join(" "));

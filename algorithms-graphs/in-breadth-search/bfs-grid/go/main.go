@@ -7,6 +7,12 @@ import (
 	"strings"
 )
 
+// клетка шага и путь до неё; срез хранит клетки в порядке добавления
+type stepItem struct {
+	cell string
+	path []string
+}
+
 // параметр назван grid: имя map в go занято встроенным типом
 func bfs(grid [][]int, fromRow, fromColumn, toRow, toColumn int) []string {
 	pack := func(row, column int) string {
@@ -40,11 +46,11 @@ func bfs(grid [][]int, fromRow, fromColumn, toRow, toColumn int) []string {
 	}
 
 	initialCell := pack(fromRow, fromColumn)
-	step := map[string][]string{initialCell: {initialCell}}
+	step := []stepItem{{cell: initialCell, path: []string{initialCell}}}
 	visited[initialCell] = true
 
 	for len(step) > 0 {
-		nextStep := map[string][]string{}
+		nextStep := []stepItem{}
 
 		tryAddCell := func(row, column int, path []string) {
 			if !isValidNeighbour(row, column) {
@@ -52,21 +58,21 @@ func bfs(grid [][]int, fromRow, fromColumn, toRow, toColumn int) []string {
 			}
 
 			cell := pack(row, column)
-			nextStep[cell] = append(slices.Clone(path), cell)
+			nextStep = append(nextStep, stepItem{cell: cell, path: append(slices.Clone(path), cell)})
 			visited[cell] = true
 		}
 
-		for cell, path := range step {
-			row, column := unpack(cell)
+		for _, item := range step {
+			row, column := unpack(item.cell)
 
 			if row == toRow && column == toColumn {
-				return path
+				return item.path
 			}
 
-			tryAddCell(row-1, column, path)
-			tryAddCell(row+1, column, path)
-			tryAddCell(row, column-1, path)
-			tryAddCell(row, column+1, path)
+			tryAddCell(row-1, column, item.path)
+			tryAddCell(row+1, column, item.path)
+			tryAddCell(row, column-1, item.path)
+			tryAddCell(row, column+1, item.path)
 		}
 
 		step = nextStep
@@ -87,5 +93,5 @@ func main() {
 		{0, 0, 0, 0, 0, 0, 0, 0},
 	}
 
-	fmt.Println(len(bfs(grid, 5, 3, 2, 6)))
+	fmt.Println(strings.Join(bfs(grid, 5, 3, 2, 6), " "))
 }

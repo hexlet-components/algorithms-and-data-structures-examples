@@ -95,9 +95,9 @@ public class BinaryTreeNode
         }
     }
 
-    public void RemoveNode(int value)
+    public BinaryTreeNode? RemoveNode(int value)
     {
-        RemoveNode(value, this);
+        return RemoveNode(value, this);
     }
 
     private BinaryTreeNode? RemoveNode(int value, BinaryTreeNode? node)

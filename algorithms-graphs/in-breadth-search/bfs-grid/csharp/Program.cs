@@ -10,7 +10,7 @@ int[][] map =
     [0, 0, 0, 0, 0, 0, 0, 0],
 ];
 
-Console.WriteLine(App.Bfs(map, 5, 3, 2, 6)!.Count);
+Console.WriteLine(string.Join(" ", App.Bfs(map, 5, 3, 2, 6)!));
 
 public static class App
 {

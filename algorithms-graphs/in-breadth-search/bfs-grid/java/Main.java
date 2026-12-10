@@ -13,7 +13,7 @@ public class Main {
             {0, 0, 0, 0, 0, 0, 0, 0},
         };
 
-        System.out.println(App.bfs(map, 5, 3, 2, 6).size());
+        System.out.println(String.join(" ", App.bfs(map, 5, 3, 2, 6)));
     }
 }
 

@@ -55,4 +55,4 @@ map = [
   [0, 0, 0, 0, 0, 0, 0, 0],
 ]
 
-puts bfs(map, 5, 3, 2, 6).size
+puts bfs(map, 5, 3, 2, 6).join(' ')

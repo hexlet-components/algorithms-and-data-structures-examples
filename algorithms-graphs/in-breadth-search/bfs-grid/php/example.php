@@ -77,4 +77,4 @@ $map = [
 
 $path = bfs($map, 5, 3, 2, 6);
 assert($path !== null);
-echo count($path) . "\n";
+echo implode(' ', $path) . "\n";

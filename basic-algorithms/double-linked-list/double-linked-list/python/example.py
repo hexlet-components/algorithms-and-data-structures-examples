@@ -1,23 +1,23 @@
 from collections.abc import Iterable, Iterator
 
 
-class DoublyLinkedListNode[T]:
+class DoublyLinkedListNode:
     def __init__(
         self,
-        value: T,
-        previous: DoublyLinkedListNode[T] | None,
-        next: DoublyLinkedListNode[T] | None,
+        value: int,
+        previous: DoublyLinkedListNode | None,
+        next: DoublyLinkedListNode | None,
     ) -> None:
         self.value = value
         self.previous = previous
         self.next = next
 
 
-class DoublyLinkedList[T]:
-    head: DoublyLinkedListNode[T] | None = None
-    tail: DoublyLinkedListNode[T] | None = None
+class DoublyLinkedList:
+    head: DoublyLinkedListNode | None = None
+    tail: DoublyLinkedListNode | None = None
 
-    def insert_begin(self, value: T) -> None:
+    def insert_begin(self, value: int) -> None:
         if self.head is None:
             node = DoublyLinkedListNode(value, None, None)
             self.head = node
@@ -27,7 +27,7 @@ class DoublyLinkedList[T]:
             self.head.previous = node
             self.head = node
 
-    def insert_end(self, value: T) -> None:
+    def insert_end(self, value: int) -> None:
         if self.tail is None:
             node = DoublyLinkedListNode(value, None, None)
             self.tail = node
@@ -37,7 +37,7 @@ class DoublyLinkedList[T]:
             self.tail.next = node
             self.tail = node
 
-    def remove_begin(self) -> T | None:
+    def remove_begin(self) -> int | None:
         if self.head is None:
             return None
 
@@ -53,7 +53,7 @@ class DoublyLinkedList[T]:
 
         return result
 
-    def fore(self) -> Iterator[T]:
+    def fore(self) -> Iterator:
         current = self.head
         while current is not None:
             yield current.value

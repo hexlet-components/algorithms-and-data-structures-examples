@@ -1,17 +1,19 @@
-class LinkedListNode[T]:
-    def __init__(self, value: T, next: LinkedListNode[T] | None) -> None:
+class LinkedListNode:
+    def __init__(
+        self, value: dict[str, int | str], next: LinkedListNode | None
+    ) -> None:
         self.value = value
         self.next = next
 
 
-class LinkedList[T]:
+class LinkedList:
     def __init__(self) -> None:
-        self.head: LinkedListNode[T] | None = None
+        self.head: LinkedListNode | None = None
 
-    def add(self, value: T) -> None:
+    def add(self, value: dict[str, int | str]) -> None:
         self.head = LinkedListNode(value, self.head)
 
-    def insert(self, index: int, value: T) -> None:
+    def insert(self, index: int, value: dict[str, int | str]) -> None:
         if self.head is None:
             self.head = LinkedListNode(value, None)
         elif index == 0:
@@ -24,7 +26,7 @@ class LinkedList[T]:
 
             current.next = LinkedListNode(value, current.next)
 
-    def contains(self, value: T) -> bool:
+    def contains(self, value: dict[str, int | str]) -> bool:
         current = self.head
         while current is not None:
             if current.value == value:
@@ -42,7 +44,7 @@ class LinkedList[T]:
 
         return result
 
-    def remove(self) -> T | None:
+    def remove(self) -> dict[str, int | str] | None:
         if self.head is None:
             return None
 
@@ -51,7 +53,7 @@ class LinkedList[T]:
 
         return value
 
-    def remove_at(self, index: int) -> T | None:
+    def remove_at(self, index: int) -> dict[str, int | str] | None:
         if self.head is None:
             return None
 
@@ -72,5 +74,5 @@ class LinkedList[T]:
 
             return value
 
-    def append(self, value: T) -> None:
+    def append(self, value: dict[str, int | str]) -> None:
         self.insert(self.length(), value)

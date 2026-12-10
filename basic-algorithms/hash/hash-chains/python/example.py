@@ -1,6 +1,6 @@
 from LinkedList import LinkedList
 
-capitals: list[LinkedList[dict[str, int | str]] | None] = [None for _ in range(100)]
+capitals: list[LinkedList | None] = [None for _ in range(100)]
 
 
 def set_capital(year: int, city: str) -> None:

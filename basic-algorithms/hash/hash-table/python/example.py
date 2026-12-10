@@ -1,11 +1,9 @@
-from typing import Any
-
 from LinkedList import LinkedList
 
 
 class Hash:
     def __init__(self) -> None:
-        self.table: list[LinkedList[dict[str, Any]] | None] = []
+        self.table: list[LinkedList | None] = []
         self.count = 0
 
     def hash(self, s: str) -> int:
@@ -21,9 +19,7 @@ class Hash:
 
         return result
 
-    def calculate_index(
-        self, table: list[LinkedList[dict[str, Any]] | None], key: str
-    ) -> int:
+    def calculate_index(self, table: list[LinkedList | None], key: str) -> int:
         return self.hash(key) % len(table)
 
     def rebuild_table_if_need(self) -> None:
@@ -33,7 +29,7 @@ class Hash:
             load_factor = self.count / len(self.table)
 
             if load_factor >= 0.8:
-                new_table: list[LinkedList[dict[str, Any]] | None] = [
+                new_table: list[LinkedList | None] = [
                     None for _ in range(len(self.table) * 2)
                 ]
 

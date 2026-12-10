@@ -32,7 +32,9 @@ def compare_by_rating(item1: dict[str, Any], item2: dict[str, Any]) -> int:
         return 1
 
 
-def bubble_sort[T](items: list[T], comparator: Callable[[T, T], int]) -> None:
+def bubble_sort(
+    items: list, comparator: Callable[[dict[str, Any], dict[str, Any]], int]
+) -> None:
     for limit in range(len(items) - 1, 0, -1):
         for i in range(limit):
             if comparator(items[i], items[i + 1]) > 0:

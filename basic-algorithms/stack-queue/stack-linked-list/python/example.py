@@ -2,7 +2,7 @@ from LinkedList import LinkedList
 
 
 class Stack:
-    items: LinkedList[int] = LinkedList()
+    items: LinkedList = LinkedList()
 
     def push(self, value: int) -> None:
         self.items.add(value)

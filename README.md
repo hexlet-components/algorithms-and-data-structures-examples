@@ -39,6 +39,8 @@ basic-algorithms/recursion/hanoi/
 | Каталог | Курс |
 | --- | --- |
 | `basic-algorithms` | [Основы алгоритмов и структур данных](https://ru.hexlet.io/courses/basic-algorithms) |
+| `algorithms-trees` | [Алгоритмы на деревьях](https://ru.hexlet.io/courses/algorithms-trees) |
+| `algorithms-graphs` | [Алгоритмы на графах](https://ru.hexlet.io/courses/algorithms-graphs) |
 
 ## Запуск примера
 

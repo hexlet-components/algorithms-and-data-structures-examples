@@ -19,6 +19,9 @@ enabled = false
 # phpdoc элемент массива и значение узла списка для анализатора имеют тип
 # mixed, поэтому правила про mixed отключены. Типы сигнатур, работа с null и
 # вызовы методов проверяются по-прежнему, а результат примера сверяет запуск.
+# Правила less-specific-*, invalid-iterator, invalid-destructuring-source и
+# possibly-invalid-argument срабатывают по той же причине: элемент или ключ
+# массива без phpdoc известен анализатору только как mixed или array-key.
 # invalid-array-index отключён из-за ложной находки: анализатор не выводит,
 # что strpos по строке '([{' возвращает индекс от 0 до 2.
 [analyzer]
@@ -32,5 +35,23 @@ ignore = [
   "mixed-method-access",
   "mixed-array-index",
   "less-specific-nested-argument-type",
+  "mixed-array-assignment",
+  "invalid-iterator",
+  "invalid-destructuring-source",
+  "less-specific-argument",
+  "less-specific-return-statement",
+  "possibly-invalid-argument",
   "invalid-array-index",
 ]
+
+# Код примеров перенесён из уроков. empty() урок использует как привычную
+# проверку пустого массива, а метрики сложности спорят с формой алгоритма,
+# которую урок разбирает целиком.
+[linter.rules.no-empty]
+enabled = false
+
+[linter.rules.cyclomatic-complexity]
+enabled = false
+
+[linter.rules.kan-defect]
+enabled = false

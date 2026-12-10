@@ -1,0 +1,10 @@
+version: "2"
+
+# Дефолт golangci-lint. QF1005 (x*x вместо math.Pow(x, 2)) отключён: урок
+# считает расстояние через math.Pow, как в формуле.
+linters:
+  settings:
+    staticcheck:
+      checks:
+        - all
+        - -QF1005

@@ -38,7 +38,16 @@ passed=0
 
 while IFS= read -r expected; do
   dir=$(dirname "$expected")
-  for lang in "${langs[@]}"; do
+  # Пример, который урок показывает не на всех языках, перечисляет свои языки
+  # в файле LANGUAGES, по одному на строку.
+  example_langs=("${langs[@]}")
+  if [ -f "$dir/LANGUAGES" ]; then
+    example_langs=()
+    for lang in "${langs[@]}"; do
+      grep -qx "$lang" "$dir/LANGUAGES" && example_langs+=("$lang")
+    done
+  fi
+  for lang in "${example_langs[@]}"; do
     if [ ! -d "$dir/$lang" ]; then
       echo "FAIL $dir/$lang: каталога нет"
       failed=$((failed + 1))

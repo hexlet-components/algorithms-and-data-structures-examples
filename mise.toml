@@ -18,7 +18,9 @@ typos = "latest"
 # setup-php, а локально берётся php хоста.
 node = "26"
 python = "3.14"
-java = "temurin-25"
+# JDK 17 это самая старая LTS, на которой запускаются все примеры; CI
+# проверяет именно её, потому что README обещает студенту эту версию.
+java = "temurin-17"
 go = "latest"
 ruby = "4.0"
 dotnet = "10"

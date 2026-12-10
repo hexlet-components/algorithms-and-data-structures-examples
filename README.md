@@ -54,7 +54,7 @@ basic-algorithms/recursion/hanoi/
 | Ruby | `ruby example.rb` |
 | C# | `dotnet run Program.cs` |
 
-Для Java нужен JDK 11 или новее, для C# .NET 10 или новее.
+CI запускает примеры на Node.js 26, Python 3.14, PHP 8.5, JDK 17, Go последней версии, Ruby 4.0 и .NET 10. Эти версии и более новые подходят. Запуск `dotnet run Program.cs` без файла проекта появился в .NET 10.
 
 ## Проверки
 

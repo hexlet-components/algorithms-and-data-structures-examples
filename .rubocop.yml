@@ -1,20 +1,38 @@
-# Дефолт rubocop, отступления ниже идут с причиной. Код примеров перенесён из
-# уроков дословно, а кит проверяет блоки уроков rubocop только по раскладке.
+# Код примеров перенесён из уроков дословно. Кит проверяет блоки Ruby в уроках
+# rubocop по раскладке (Layout) и по четырём правилам имён, поэтому здесь
+# включён тот же набор плюс Lint, который ловит ошибки. Правила стиля спорят с
+# формой кода в уроке (%w[] вместо массива строк, map вместо each с <<, скобки
+# вокруг операций), и их исправление развело бы пример с уроком.
 AllCops:
   NewCops: enable
   SuggestExtensions: false
 
-# Урок показывает алгоритм в той форме, в которой студент его пишет, без
-# магического комментария в первой строке.
-Style/FrozenStringLiteralComment:
+Style:
   Enabled: false
 
-# Алгоритм урока занимает столько строк, сколько у него шагов, и делить его на
-# методы ради лимита значит спрятать то, что урок разбирает.
 Metrics:
   Enabled: false
 
-# Короткие имена вроде n, i и a это обозначения из математической записи
-# алгоритма.
-Naming/MethodParameterName:
+Naming:
+  Enabled: false
+
+Naming/MethodName:
+  Enabled: true
+
+Naming/VariableName:
+  Enabled: true
+
+Naming/ConstantName:
+  Enabled: true
+
+Naming/ClassAndModuleCamelCase:
+  Enabled: true
+
+# Урок пишет a + b * c без скобок, как в математической записи.
+Lint/AmbiguousOperatorPrecedence:
+  Enabled: false
+
+# Урок пишет (0...items.size - 1) без скобок вокруг границы. Диапазон
+# связывается слабее арифметики, поэтому запись однозначна.
+Lint/AmbiguousRange:
   Enabled: false

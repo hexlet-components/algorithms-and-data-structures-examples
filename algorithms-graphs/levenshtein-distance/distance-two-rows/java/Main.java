@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Addition {
+class Main {
     static int distanceRows(String source, String target) {
         int[] previous = new int[target.length() + 1];
         for (int j = 0; j < previous.length; j++) {

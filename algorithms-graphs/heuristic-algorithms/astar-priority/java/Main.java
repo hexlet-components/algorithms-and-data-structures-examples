@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Addition {
+class Main {
     static int priority(int row, int column, int elapsed, int goalRow, int goalColumn) {
         int remaining = Math.abs(row - goalRow) + Math.abs(column - goalColumn);
         return elapsed + remaining;

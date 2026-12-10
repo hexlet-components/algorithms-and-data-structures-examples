@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Addition {
+class Main {
     static int greedyValue(int[] weights, int[] values, int capacity) {
         int total = 0;
         for (int i = 0; i < weights.length; i++) {

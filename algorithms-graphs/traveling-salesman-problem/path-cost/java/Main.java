@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Addition {
+class Main {
     static int pathCost(int[][] matrix, int[] path) {
         int total = 0;
         for (int i = 1; i < path.length; i++) {

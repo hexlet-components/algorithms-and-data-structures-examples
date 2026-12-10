@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Addition {
+class Main {
     static int reduceRows(int[][] matrix) {
         int bound = 0;
         for (int[] row : matrix) {

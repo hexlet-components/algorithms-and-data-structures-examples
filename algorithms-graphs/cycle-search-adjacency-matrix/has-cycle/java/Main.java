@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Addition {
+class Main {
     static boolean visit(int[][] graph, int[] state, int vertex) {
         if (state[vertex] == 1) {
             return true;

@@ -1,3 +1,28 @@
+public class Main {
+    public static void main(String[] args) {
+        Object[] structure = {
+            "assign",
+            new Object[] {
+                "a",
+                new Object[] {
+                    "sum",
+                    new Object[] {
+                        new Object[] {"multiply", new Object[] {5, 10}},
+                        new Object[] {"sqrt", 6}
+                    }
+                }
+            }
+        };
+
+        var tree = ASTree.buildAST(structure);
+
+        System.out.println(tree.getInstructionType());
+        System.out.println(tree.getOperator());
+        System.out.println(tree.getChildrenCount());
+        System.out.println(tree.getChildValue(0));
+    }
+}
+
 class ASTree {
     private enum InstructionType {
         ARGUMENT,
@@ -76,30 +101,5 @@ class ASTree {
 
     public Object getChildValue(int index) {
         return children[index].value;
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        Object[] structure = {
-            "assign",
-            new Object[] {
-                "a",
-                new Object[] {
-                    "sum",
-                    new Object[] {
-                        new Object[] {"multiply", new Object[] {5, 10}},
-                        new Object[] {"sqrt", 6}
-                    }
-                }
-            }
-        };
-
-        var tree = ASTree.buildAST(structure);
-
-        System.out.println(tree.getInstructionType());
-        System.out.println(tree.getOperator());
-        System.out.println(tree.getChildrenCount());
-        System.out.println(tree.getChildValue(0));
     }
 }

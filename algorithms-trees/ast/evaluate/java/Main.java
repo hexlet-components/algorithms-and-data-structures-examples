@@ -1,3 +1,20 @@
+public class Main {
+    public static void main(String[] args) {
+        var first =
+                ASTree.buildAST(
+                        new Object[] {
+                            "multiply", new Object[] {new Object[] {"sum", new Object[] {2, 3}}, 4}
+                        });
+        var second =
+                ASTree.buildAST(
+                        new Object[] {
+                            "sum", new Object[] {2, new Object[] {"multiply", new Object[] {3, 4}}}
+                        });
+        System.out.println(first.evaluate());
+        System.out.println(second.evaluate());
+    }
+}
+
 class ASTree {
     private enum InstructionType {
         ARGUMENT,
@@ -75,22 +92,5 @@ class ASTree {
             return left * right;
         }
         throw new IllegalArgumentException("Unsupported operator");
-    }
-}
-
-public class Main {
-    public static void main(String[] args) {
-        var first =
-                ASTree.buildAST(
-                        new Object[] {
-                            "multiply", new Object[] {new Object[] {"sum", new Object[] {2, 3}}, 4}
-                        });
-        var second =
-                ASTree.buildAST(
-                        new Object[] {
-                            "sum", new Object[] {2, new Object[] {"multiply", new Object[] {3, 4}}}
-                        });
-        System.out.println(first.evaluate());
-        System.out.println(second.evaluate());
     }
 }

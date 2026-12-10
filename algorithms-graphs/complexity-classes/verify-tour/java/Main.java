@@ -1,6 +1,6 @@
 import java.util.*;
 
-class Addition {
+class Main {
     static boolean verifyTour(int[][] matrix, int[] tour, int limit) {
         int n = matrix.length;
         if (tour.length != n + 1 || tour[0] != tour[n]) {

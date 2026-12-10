@@ -1,0 +1,18 @@
+recursive
+node = 8
+node = 3
+node = 1
+node = 6
+node = 10
+stack
+node = 8
+node = 3
+node = 1
+node = 6
+node = 10
+queue
+node = 8
+node = 3
+node = 10
+node = 1
+node = 6

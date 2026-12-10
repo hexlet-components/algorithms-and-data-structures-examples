@@ -71,5 +71,5 @@ graph.addEdge("2", "4");
 graph.addEdge("5", "6");
 graph.addEdge("6", "0");
 
-const cycle = graph.findCycle(); // [ '1', '5', '6', '0' ];
+const cycle = graph.findCycle(); // [ '1', '5', '6', '0' ]
 console.log(cycle.join(","));

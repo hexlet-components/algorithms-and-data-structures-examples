@@ -17,7 +17,7 @@ object[] structure =
 ];
 var tree = ASTree.BuildAst(structure);
 
-Console.WriteLine(tree.InstructionType.ToString().ToLowerInvariant()); // => Multiple
+Console.WriteLine(tree.InstructionType.ToString().ToLowerInvariant()); // => multiple
 Console.WriteLine(tree.Operator); // => assign
 Console.WriteLine(tree.Children!.Count); // => 2
 Console.WriteLine(tree.Children[0].Value); // => a

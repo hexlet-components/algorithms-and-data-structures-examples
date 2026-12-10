@@ -23,6 +23,6 @@ function binarySearch($items, $value)
 }
 
 $items = [-3, -1, 1, 3, 5, 7, 9, 11];
-echo binarySearch($items, 100), "\n"; // => -1
-echo binarySearch($items, -1), "\n"; // => 1
-echo binarySearch($items, 7), "\n"; // => 5
+echo binarySearch($items, 100) . PHP_EOL; // => -1
+echo binarySearch($items, -1) . PHP_EOL; // => 1
+echo binarySearch($items, 7) . PHP_EOL; // => 5

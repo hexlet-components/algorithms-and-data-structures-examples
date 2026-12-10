@@ -19,6 +19,6 @@ function binarySearch($items, $value, $left, $right)
 }
 
 $items = [-3, -1, 1, 3, 5, 7, 9, 11];
-echo binarySearch($items, 100, 0, count($items) - 1), "\n"; // => -1
-echo binarySearch($items, -1, 0, count($items) - 1), "\n"; // => 1
-echo binarySearch($items, 7, 0, count($items) - 1), "\n"; // => 5
+echo binarySearch($items, 100, 0, count($items) - 1) . PHP_EOL; // => -1
+echo binarySearch($items, -1, 0, count($items) - 1) . PHP_EOL; // => 1
+echo binarySearch($items, 7, 0, count($items) - 1) . PHP_EOL; // => 5

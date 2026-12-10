@@ -40,7 +40,7 @@ description = "Поставить git-хуки"
 run = ["hk install"]
 
 [tasks.test]
-description = "Запустить примеры и сверить вывод с expected.txt, языки можно перечислить: mise run test python go"
+description = "Запустить примеры и сверить вывод с expected.txt: mise run test [каталог] [языки]"
 run = "bin/check-examples.sh"
 
 [tasks.check]

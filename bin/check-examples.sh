@@ -4,12 +4,18 @@
 # Вкладки урока решают одну задачу с одинаковыми данными, поэтому ожидаемый
 # вывод у всех языков общий.
 #
-#   bin/check-examples.sh              все языки
-#   bin/check-examples.sh python go    только перечисленные
+#   bin/check-examples.sh                                  все примеры, все языки
+#   bin/check-examples.sh python go                        только перечисленные языки
+#   bin/check-examples.sh basic-algorithms/sorting python  только примеры каталога
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
 
 all=(javascript python php java go ruby csharp)
+root=.
+if [ "$#" -gt 0 ] && [ -d "$1" ]; then
+  root="./${1#./}"
+  shift
+fi
 if [ "$#" -gt 0 ]; then langs=("$@"); else langs=("${all[@]}"); fi
 
 run() {
@@ -50,7 +56,7 @@ while IFS= read -r expected; do
       sed 's/^/    stderr: /' "$errors"
     fi
   done
-done < <(find . -name expected.txt -not -path './.git/*' -not -path '*/node_modules/*' | sort)
+done < <(find "$root" -name expected.txt -not -path './.git/*' -not -path '*/node_modules/*' | sort)
 
 echo "пройдено $passed, упало $failed"
 [ "$failed" -eq 0 ] && [ "$passed" -gt 0 ]

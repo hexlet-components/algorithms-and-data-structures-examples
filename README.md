@@ -64,4 +64,4 @@ mise run test
 mise run check
 ```
 
-`mise run test` запускает каждый пример и сравнивает вывод с `expected.txt`. Языки можно перечислить, например `mise run test python go`. `mise run check` гоняет тот же набор, что CI, то есть разметку, опечатки, ссылки, workflows и форматтеры языков. `make <задача>` вызывает ту же задачу mise.
+`mise run test` запускает каждый пример и сравнивает вывод с `expected.txt`. Каталог и языки можно указать, например `mise run test basic-algorithms/recursion python go`. `mise run check` гоняет тот же набор, что CI, то есть разметку, опечатки, ссылки, workflows и форматтеры языков. `make <задача>` вызывает ту же задачу mise.

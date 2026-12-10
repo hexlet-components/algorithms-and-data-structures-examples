@@ -1,3 +1,7 @@
+# Аннотации пишутся по docs/stacks/python.md кита: у всех параметров и
+# возвращаемых значений (ANN), имя класса без кавычек (UP037 на py314).
+target-version = "py314"
+
 # Форматирование то же, что у ruff.toml в hexlet-exercise-kit: им rumdl
 # форматирует блоки python в уроках.
 [format]
@@ -9,5 +13,5 @@ quote-style = "double"
 # правятся, иначе пример разойдётся с уроком.
 [lint]
 preview = true
-select = ["E", "F", "W"]
+select = ["E", "F", "W", "ANN", "UP037"]
 ignore = ["E501"]

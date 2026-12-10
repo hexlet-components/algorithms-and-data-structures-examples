@@ -1,4 +1,4 @@
-def selection_sort(items):
+def selection_sort(items: list[int]) -> None:
     for i in range(len(items) - 1):
         index_min = i
         for j in range(i + 1, len(items)):

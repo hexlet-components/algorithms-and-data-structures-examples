@@ -1,4 +1,4 @@
-def partition(items, left, right, pivot):
+def partition(items: list[int], left: int, right: int, pivot: int) -> int:
     while True:
         while items[left] < pivot:
             left += 1
@@ -14,7 +14,7 @@ def partition(items, left, right, pivot):
         right -= 1
 
 
-def sort(items, left, right):
+def sort(items: list[int], left: int, right: int) -> None:
     length = right - left + 1
 
     if length < 2:
@@ -26,7 +26,7 @@ def sort(items, left, right):
     sort(items, split_index, right)
 
 
-def quicksort(items):
+def quicksort(items: list[int]) -> None:
     sort(items, 0, len(items) - 1)
 
 

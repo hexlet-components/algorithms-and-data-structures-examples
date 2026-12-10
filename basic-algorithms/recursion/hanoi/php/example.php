@@ -1,6 +1,8 @@
 <?php
 
-function hanoi($height, $from, $to)
+declare(strict_types=1);
+
+function hanoi(int $height, int $from, int $to): void
 {
     if ($height === 1) {
         print_r("с {$from} на {$to}\n");

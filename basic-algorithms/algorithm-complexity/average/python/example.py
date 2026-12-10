@@ -1,4 +1,4 @@
-def get_average(items):
+def get_average(items: list[int]) -> float:
     sum = 0
 
     for i in range(len(items)):

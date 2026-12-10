@@ -1,24 +1,27 @@
 from LinkedList import LinkedList
 
-capitals = [None for _ in range(100)]
+capitals: list[LinkedList[dict[str, int | str]] | None] = [None for _ in range(100)]
 
 
-def set_capital(year, city):
+def set_capital(year: int, city: str) -> None:
     index = year % len(capitals)
 
-    if capitals[index] is None:
-        capitals[index] = LinkedList()
+    bucket = capitals[index]
+    if bucket is None:
+        bucket = LinkedList()
+        capitals[index] = bucket
 
-    capitals[index].append({"key": year, "value": city})
+    bucket.append({"key": year, "value": city})
 
 
-def get_capital(year):
+def get_capital(year: int) -> int | str | None:
     index = year % len(capitals)
 
-    if capitals[index] is None:
+    bucket = capitals[index]
+    if bucket is None:
         return None
 
-    node = capitals[index].head
+    node = bucket.head
     while node is not None:
         pair = node.value
         if pair["key"] == year:

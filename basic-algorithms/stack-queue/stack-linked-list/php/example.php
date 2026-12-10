@@ -1,27 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/LinkedList.php';
 
 class Stack
 {
-    public $items;
+    public LinkedList $items;
 
     public function __construct()
     {
         $this->items = new LinkedList();
     }
 
-    public function push($value)
+    public function push(int $value): void
     {
         $this->items->add($value);
     }
 
-    public function pop()
+    public function pop(): ?int
     {
-        return $this->items->remove();
+        /** @var int|null $value */
+        $value = $this->items->remove();
+
+        return $value;
     }
 
-    public function isEmpty()
+    public function isEmpty(): bool
     {
         return $this->items->head === null;
     }

@@ -1,6 +1,11 @@
 <?php
 
-function average($items)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
+function average(array $items): float
 {
     $sum = 0;
 

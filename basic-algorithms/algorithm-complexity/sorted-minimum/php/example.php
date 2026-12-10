@@ -1,6 +1,11 @@
 <?php
 
-function sortedMinimum($sortedItems)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $sortedItems
+ */
+function sortedMinimum(array $sortedItems): int
 {
     return $sortedItems[0];
 }

@@ -2,15 +2,15 @@ from LinkedList import LinkedList
 
 
 class Stack:
-    items = LinkedList()
+    items: LinkedList[int] = LinkedList()
 
-    def push(self, value):
+    def push(self, value: int) -> None:
         self.items.add(value)
 
-    def pop(self):
+    def pop(self) -> int | None:
         return self.items.remove()
 
-    def is_empty(self):
+    def is_empty(self) -> bool:
         return self.items.head is None
 
 

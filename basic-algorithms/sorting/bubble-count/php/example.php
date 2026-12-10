@@ -1,5 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
 function bubbleCount(array &$items): int
 {
     $comparisons = 0;

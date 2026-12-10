@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 $capitals = array_fill(0, 100, null);
 
 $capitals[881 % 100] = 'Вена';
@@ -18,7 +20,10 @@ $capitals[1872 % 100] = 'Будапешт';
 $capitals[856 % 100] = 'Мадрид';
 $capitals[1147 % 100] = 'Москва';
 
-function getCity($capitals, $year)
+/**
+ * @param list<?string> $capitals
+ */
+function getCity(array $capitals, int $year): ?string
 {
     return $capitals[$year % 100];
 }

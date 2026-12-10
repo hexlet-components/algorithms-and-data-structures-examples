@@ -1,6 +1,11 @@
 <?php
 
-function binarySearch($items, $value, $left, $right)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
+function binarySearch(array $items, int $value, int $left, int $right): int
 {
     if ($left > $right) {
         return -1;

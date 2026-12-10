@@ -1,4 +1,4 @@
-def hash(s):
+def hash(s: str) -> int:
     k = 65537
     m = 2**20
 

@@ -14,7 +14,7 @@ stop_words = [
 ]
 
 
-def is_stop_word(stop_words, candidate):
+def is_stop_word(stop_words: list[str], candidate: str) -> bool:
     # индекс первого элемента области поиска
     first = 0
     # индекс последнего элемента области поиска

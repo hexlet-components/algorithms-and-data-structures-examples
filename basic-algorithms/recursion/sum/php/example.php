@@ -1,6 +1,8 @@
 <?php
 
-function sum($n)
+declare(strict_types=1);
+
+function sum(int $n): int
 {
     if ($n === 1) {
         return 1;

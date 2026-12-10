@@ -1,11 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 class LinkedListNode
 {
-    public $value;
-    public $next;
+    public mixed $value;
+    public ?LinkedListNode $next;
 
-    public function __construct($value, $next)
+    public function __construct(mixed $value, ?LinkedListNode $next)
     {
         $this->value = $value;
         $this->next = $next;
@@ -14,14 +16,14 @@ class LinkedListNode
 
 class LinkedList
 {
-    public $head = null;
+    public ?LinkedListNode $head = null;
 
-    public function add($value)
+    public function add(mixed $value): void
     {
         $this->head = new LinkedListNode($value, $this->head);
     }
 
-    public function insert($index, $value)
+    public function insert(int $index, mixed $value): void
     {
         if ($this->head === null) {
             $this->head = new LinkedListNode($value, null);
@@ -38,7 +40,7 @@ class LinkedList
         }
     }
 
-    public function contains($value)
+    public function contains(mixed $value): bool
     {
         $current = $this->head;
         while ($current !== null) {
@@ -52,7 +54,7 @@ class LinkedList
         return false;
     }
 
-    public function length()
+    public function length(): int
     {
         $result = 0;
         $current = $this->head;
@@ -65,7 +67,7 @@ class LinkedList
         return $result;
     }
 
-    public function remove()
+    public function remove(): mixed
     {
         if ($this->head === null) {
             return null;
@@ -77,7 +79,7 @@ class LinkedList
         return $value;
     }
 
-    public function removeAt($index)
+    public function removeAt(int $index): mixed
     {
         if ($this->head === null) {
             return null;
@@ -85,8 +87,10 @@ class LinkedList
             return $this->remove();
         } else {
             $current = $this->head;
+            assert($current->next !== null);
             while ($current->next->next !== null && $index > 1) {
                 $current = $current->next;
+                assert($current->next !== null);
                 $index = $index - 1;
             }
 
@@ -97,7 +101,7 @@ class LinkedList
         }
     }
 
-    public function append($value)
+    public function append(mixed $value): void
     {
         $this->insert($this->length(), $value);
     }

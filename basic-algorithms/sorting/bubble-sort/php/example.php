@@ -1,6 +1,11 @@
 <?php
 
-function bubbleSort(&$items)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
+function bubbleSort(array &$items): void
 {
     for ($limit = count($items) - 1; $limit > 0; $limit -= 1) {
         for ($i = 0; $i < $limit; $i += 1) {

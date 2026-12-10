@@ -1,4 +1,4 @@
-def binary_search(items, value):
+def binary_search(items: list[int], value: int) -> int:
     left = 0
     right = len(items) - 1
 

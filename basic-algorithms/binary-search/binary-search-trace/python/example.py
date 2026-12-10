@@ -1,6 +1,3 @@
-from __future__ import annotations
-
-
 def trace_search(items: list[str], target: str, trace: list[str]) -> int:
     first, last = 0, len(items) - 1
     while first <= last:

@@ -1,6 +1,11 @@
 <?php
 
-function sum($items)
+declare(strict_types=1);
+
+/**
+ * @param iterable<int> $items
+ */
+function sum(iterable $items): int
 {
     $result = 0;
 

@@ -1,6 +1,3 @@
-from __future__ import annotations
-
-
 def hanoi_trace(height: int, start: int, to: int, trace: list[str]) -> None:
     trace.append(f"enter {height} {start} {to}")
     if height == 1:

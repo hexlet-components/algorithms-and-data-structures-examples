@@ -1,13 +1,13 @@
 class Stack:
-    items = []
+    items: list[float] = []
 
-    def push(self, value):
+    def push(self, value: float) -> None:
         self.items.append(value)
 
-    def pop(self):
+    def pop(self) -> float:
         return self.items.pop()
 
-    def is_empty(self):
+    def is_empty(self) -> bool:
         return len(self.items) == 0
 
 

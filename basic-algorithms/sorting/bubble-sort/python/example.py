@@ -1,4 +1,4 @@
-def bubble_sort(items):
+def bubble_sort(items: list[int]) -> None:
     for limit in range(len(items) - 1, 0, -1):
         for i in range(limit):
             if items[i] > items[i + 1]:

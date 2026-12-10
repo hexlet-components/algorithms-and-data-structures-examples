@@ -1,5 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
+/**
+ * @param list<string> $trace
+ */
 function hanoiTrace(int $height, int $start, int $to, array &$trace): void
 {
     $trace[] = "enter $height $start $to";

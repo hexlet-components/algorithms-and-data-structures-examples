@@ -66,6 +66,18 @@ local fast = new Mapping<String, Step> {
 }
 
 local all = (fast) {
+  // Типы Python проверяет ty по всем файлам сразу: каждый пример это
+  // отдельный модуль, и соседний LinkedList.py он находит сам.
+  ["ty"] {
+    glob = List("**/*.py")
+    check = "ty check {{files}}"
+  }
+  // mago analyze строит общую таблицу символов, а одинаковые имена функций
+  // из разных примеров в ней конфликтуют. Поэтому каталоги идут по одному.
+  ["mago-analyze"] {
+    glob = List("**/*.php")
+    check = "rc=0; for d in $(for f in {{files}}; do dirname \"$f\"; done | sort -u); do mago analyze \"$d\" || rc=1; done; exit $rc"
+  }
   // Каждый пример на Go это свой пакет main, golangci-lint проходит все сразу.
   ["golangci-lint"] {
     glob = List("**/*.go", "go.mod")

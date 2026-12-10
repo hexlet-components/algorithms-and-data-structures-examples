@@ -1,6 +1,3 @@
-from __future__ import annotations
-
-
 def linear_count(items: list[int], target: int) -> int:
     checks = 0
     for value in items:

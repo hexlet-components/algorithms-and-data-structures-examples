@@ -1,9 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/LinkedList.php';
 
 class Hash
 {
+    /** @var list<?LinkedList> */
     public array $table;
     public int $count;
 
@@ -13,7 +16,7 @@ class Hash
         $this->count = 0;
     }
 
-    public function hash($s)
+    public function hash(string $s): int
     {
         $k = 65537;
         $m = 2 ** 20;
@@ -28,12 +31,15 @@ class Hash
         return $result;
     }
 
-    public function calculateIndex($table, $key)
+    /**
+     * @param list<?LinkedList> $table
+     */
+    public function calculateIndex(array $table, string $key): int
     {
         return $this->hash($key) % count($table);
     }
 
-    public function rebuildTableIfNeed()
+    public function rebuildTableIfNeed(): void
     {
         if (count($this->table) === 0) {
             $this->table = array_fill(0, 128, null);
@@ -46,6 +52,7 @@ class Hash
                         continue;
                     }
                     for ($node = $list->head; $node !== null; $node = $node->next) {
+                        /** @var array{key: string, value: int} $pair */
                         $pair = $node->value;
                         $newIndex = $this->calculateIndex($newTable, $pair['key']);
                         if (!isset($newTable[$newIndex])) {
@@ -61,7 +68,7 @@ class Hash
         }
     }
 
-    public function set($key, $value)
+    public function set(string $key, int $value): void
     {
         $this->rebuildTableIfNeed();
 
@@ -71,8 +78,10 @@ class Hash
         }
 
         for ($node = $this->table[$index]->head; $node !== null; $node = $node->next) {
-            if ($node->value['key'] === $key) {
-                $node->value['value'] = $value;
+            /** @var array{key: string, value: int} $pair */
+            $pair = $node->value;
+            if ($pair['key'] === $key) {
+                $node->value = ['key' => $key, 'value' => $value];
                 return;
             }
         }
@@ -81,7 +90,7 @@ class Hash
         $this->count += 1;
     }
 
-    public function get($key)
+    public function get(string $key): ?int
     {
         if (count($this->table) === 0) {
             return null;
@@ -92,6 +101,7 @@ class Hash
         }
 
         for ($node = $this->table[$index]->head; $node !== null; $node = $node->next) {
+            /** @var array{key: string, value: int} $pair */
             $pair = $node->value;
             if ($pair['key'] === $key) {
                 return $pair['value'];

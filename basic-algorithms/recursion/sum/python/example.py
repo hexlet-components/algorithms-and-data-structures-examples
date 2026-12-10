@@ -1,4 +1,4 @@
-def sum(n):
+def sum(n: int) -> int:
     if n == 1:
         return 1
 

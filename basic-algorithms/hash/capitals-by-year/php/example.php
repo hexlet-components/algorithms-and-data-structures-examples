@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 $capitals = new SplFixedArray(100);
 
 $capitals[intdiv(881, 20)] = 'Вена';
@@ -18,7 +20,10 @@ $capitals[intdiv(1872, 20)] = 'Будапешт';
 $capitals[intdiv(856, 20)] = 'Мадрид';
 $capitals[intdiv(1147, 20)] = 'Москва';
 
-function getCity($year, $capitals)
+/**
+ * @param SplFixedArray<string> $capitals
+ */
+function getCity(int $year, SplFixedArray $capitals): string
 {
     return $capitals[intdiv($year, 20)];
 }

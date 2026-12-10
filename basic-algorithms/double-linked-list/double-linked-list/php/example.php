@@ -1,23 +1,25 @@
 <?php
 
+declare(strict_types=1);
+
 class DoublyLinkedListNode
 {
     public function __construct(
-        public $value,
-        public $previous,
-        public $next,
+        public int $value,
+        public ?DoublyLinkedListNode $previous,
+        public ?DoublyLinkedListNode $next,
     ) {}
 }
 
 class DoublyLinkedList
 {
-    public $head = null;
+    public ?DoublyLinkedListNode $head = null;
 
-    public $tail = null;
+    public ?DoublyLinkedListNode $tail = null;
 
-    public function insertBegin($value)
+    public function insertBegin(int $value): void
     {
-        if ($this->head == null) {
+        if ($this->head === null) {
             $node = new DoublyLinkedListNode($value, null, null);
             $this->head = $node;
             $this->tail = $node;
@@ -28,9 +30,9 @@ class DoublyLinkedList
         }
     }
 
-    public function insertEnd($value)
+    public function insertEnd(int $value): void
     {
-        if ($this->tail == null) {
+        if ($this->tail === null) {
             $node = new DoublyLinkedListNode($value, null, null);
             $this->tail = $node;
             $this->head = $node;
@@ -41,9 +43,9 @@ class DoublyLinkedList
         }
     }
 
-    public function removeBegin()
+    public function removeBegin(): ?int
     {
-        if ($this->head == null) {
+        if ($this->head === null) {
             return null;
         }
 
@@ -54,13 +56,17 @@ class DoublyLinkedList
             $this->tail = null;
         } else {
             $this->head = $this->head->next;
+            assert($this->head !== null);
             $this->head->previous = null;
         }
 
         return $result;
     }
 
-    public function fore()
+    /**
+     * @return Generator<int>
+     */
+    public function fore(): Generator
     {
         $current = $this->head;
 
@@ -71,7 +77,10 @@ class DoublyLinkedList
     }
 }
 
-function sum($items)
+/**
+ * @param iterable<int> $items
+ */
+function sum(iterable $items): int
 {
     $result = 0;
 
@@ -92,6 +101,7 @@ print_r(sum($list->fore())); // => 10
 echo "\n";
 
 $list->insertEnd(5);
+assert($list->tail !== null);
 echo "tail {$list->tail->value}\n";
 echo 'sum ', sum($list->fore()), "\n";
 echo "removeBegin {$list->removeBegin()}\n";
@@ -100,4 +110,4 @@ echo 'sum ', sum($list->fore()), "\n";
 echo "removeBegin {$list->removeBegin()}\n";
 echo "removeBegin {$list->removeBegin()}\n";
 echo "removeBegin {$list->removeBegin()}\n";
-echo 'empty ', $list->head == null && $list->tail == null ? 'yes' : 'no', "\n";
+echo 'empty ', $list->head === null && $list->tail === null ? 'yes' : 'no', "\n";

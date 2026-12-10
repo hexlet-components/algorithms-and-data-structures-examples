@@ -1,4 +1,4 @@
-def hanoi(height, start, to):
+def hanoi(height: int, start: int, to: int) -> None:
     if height == 1:
         print(f"с {start} на {to}")
         return

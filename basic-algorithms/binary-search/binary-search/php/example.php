@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 const STOP_WORDS = ['а', 'без', 'ближе', 'браво', 'бы', 'вам', 'вас', 'весь', 'во', 'все', 'всего', 'вы'];
 
-function isStopWord($candidate)
+function isStopWord(string $candidate): bool
 {
     $first = 0;
     $last = count(STOP_WORDS) - 1;

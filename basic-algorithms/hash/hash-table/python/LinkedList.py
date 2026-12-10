@@ -1,17 +1,17 @@
-class LinkedListNode:
-    def __init__(self, value, next):
+class LinkedListNode[T]:
+    def __init__(self, value: T, next: LinkedListNode[T] | None) -> None:
         self.value = value
         self.next = next
 
 
-class LinkedList:
-    def __init__(self):
-        self.head = None
+class LinkedList[T]:
+    def __init__(self) -> None:
+        self.head: LinkedListNode[T] | None = None
 
-    def add(self, value):
+    def add(self, value: T) -> None:
         self.head = LinkedListNode(value, self.head)
 
-    def insert(self, index, value):
+    def insert(self, index: int, value: T) -> None:
         if self.head is None:
             self.head = LinkedListNode(value, None)
         elif index == 0:
@@ -24,7 +24,7 @@ class LinkedList:
 
             current.next = LinkedListNode(value, current.next)
 
-    def contains(self, value):
+    def contains(self, value: T) -> bool:
         current = self.head
         while current is not None:
             if current.value == value:
@@ -32,7 +32,7 @@ class LinkedList:
             current = current.next
         return False
 
-    def length(self):
+    def length(self) -> int:
         result = 0
         current = self.head
 
@@ -42,7 +42,7 @@ class LinkedList:
 
         return result
 
-    def remove(self):
+    def remove(self) -> T | None:
         if self.head is None:
             return None
 
@@ -51,7 +51,7 @@ class LinkedList:
 
         return value
 
-    def remove_at(self, index):
+    def remove_at(self, index: int) -> T | None:
         if self.head is None:
             return None
 
@@ -60,14 +60,17 @@ class LinkedList:
 
         else:
             current = self.head
-            while current.next.next is not None and index > 1:
+            while (
+                current.next is not None and current.next.next is not None and index > 1
+            ):
                 current = current.next
                 index -= 1
 
+            assert current.next is not None
             value = current.next.value
             current.next = current.next.next
 
             return value
 
-    def append(self, value):
+    def append(self, value: T) -> None:
         self.insert(self.length(), value)

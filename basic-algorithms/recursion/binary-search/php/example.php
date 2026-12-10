@@ -1,6 +1,11 @@
 <?php
 
-function binarySearch($items, $value)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
+function binarySearch(array $items, int $value): int
 {
     $left = 0;
     $right = count($items) - 1;

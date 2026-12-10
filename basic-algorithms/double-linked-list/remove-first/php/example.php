@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class DemoNode
 {
     public ?DemoNode $next = null;
@@ -38,6 +40,7 @@ $list->head = new DemoNode(10);
 $list->tail = new DemoNode(20, $list->head);
 $list->head->next = $list->tail;
 $lines[] = (string) $list->removeFirst();
+assert($list->head !== null && $list->tail !== null);
 $lines[] = $list->head->value . ' ' . $list->tail->value;
 if ($list->head->previous !== null) {
     throw new RuntimeException('previous');

@@ -1,6 +1,3 @@
-from __future__ import annotations
-
-
 def balanced(text: str) -> bool:
     stack: list[str] = []
     opening, closing = "([{", ")]}"

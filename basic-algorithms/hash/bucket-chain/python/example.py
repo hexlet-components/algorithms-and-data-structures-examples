@@ -1,9 +1,6 @@
-from __future__ import annotations
-
-
 class DemoEntry:
     def __init__(
-        self, key: int, value: str, next_node: "DemoEntry | None" = None
+        self, key: int, value: str, next_node: DemoEntry | None = None
     ) -> None:
         self.key = key
         self.value = value

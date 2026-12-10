@@ -1,4 +1,4 @@
-def sorted_minimum(sorted_items):
+def sorted_minimum(sorted_items: list[int]) -> int:
     return sorted_items[0]
 
 

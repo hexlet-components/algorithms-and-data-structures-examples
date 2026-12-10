@@ -1,7 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 // имя hash занято встроенной функцией php, поэтому функция названа иначе
-function stringHash($s)
+function stringHash(string $s): int
 {
     $k = 65537;
     $m = 2 ** 20;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 function isPrime(int $n): bool
 {
     if ($n < 2) {

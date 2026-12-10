@@ -1,6 +1,11 @@
 <?php
 
-function sum($items)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
+function sum(array $items): int
 {
     $result = 0;
     for ($i = 0; $i < count($items); $i++) {

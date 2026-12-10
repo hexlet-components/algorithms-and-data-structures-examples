@@ -1,4 +1,4 @@
-def binary_search(items, value, left, right):
+def binary_search(items: list[int], value: int, left: int, right: int) -> int:
     if left > right:
         return -1
 

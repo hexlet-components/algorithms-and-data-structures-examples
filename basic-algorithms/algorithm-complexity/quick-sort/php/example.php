@@ -1,8 +1,14 @@
 <?php
 
-function quickSort(&$items)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
+function quickSort(array &$items): void
 {
-    $partition = function (&$items, $left, $right, $pivot) {
+    /** @param list<int> $items */
+    $partition = function (array &$items, int $left, int $right, int $pivot): int {
         while (true) {
             while ($items[$left] < $pivot) {
                 $left += 1;
@@ -25,7 +31,8 @@ function quickSort(&$items)
         }
     };
 
-    $quickSort = function (&$items, $left, $right) use ($partition, &$quickSort) {
+    /** @param list<int> $items */
+    $quickSort = function (array &$items, int $left, int $right) use ($partition, &$quickSort): void {
         $length = $right - $left + 1;
         if ($length < 2) {
             return;

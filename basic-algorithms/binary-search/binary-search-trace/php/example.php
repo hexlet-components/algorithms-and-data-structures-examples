@@ -1,5 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
+/**
+ * @param list<string> $items
+ * @param list<string> $trace
+ */
 function traceSearch(array $items, string $target, array &$trace): int
 {
     $first = 0;

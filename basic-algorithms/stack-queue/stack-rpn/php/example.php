@@ -1,20 +1,23 @@
 <?php
 
+declare(strict_types=1);
+
 class Stack
 {
-    public $items = [];
+    /** @var list<float> */
+    public array $items = [];
 
-    public function push($value)
+    public function push(float $value): void
     {
         array_push($this->items, $value);
     }
 
-    public function pop()
+    public function pop(): ?float
     {
         return array_pop($this->items);
     }
 
-    public function isEmpty()
+    public function isEmpty(): bool
     {
         return count($this->items) == 0;
     }

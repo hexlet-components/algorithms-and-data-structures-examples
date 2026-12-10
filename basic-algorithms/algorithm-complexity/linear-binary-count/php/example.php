@@ -1,5 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
 function linearCount(array $items, int $target): int
 {
     $checks = 0;
@@ -12,6 +17,9 @@ function linearCount(array $items, int $target): int
     return $checks;
 }
 
+/**
+ * @param list<int> $items
+ */
 function binaryCount(array $items, int $target): int
 {
     $first = 0;

@@ -1,6 +1,11 @@
 <?php
 
-function partition(&$items, $left, $right, $pivot)
+declare(strict_types=1);
+
+/**
+ * @param list<int> $items
+ */
+function partition(array &$items, int $left, int $right, int $pivot): int
 {
     while (true) {
         while ($items[$left] < $pivot) {
@@ -24,7 +29,10 @@ function partition(&$items, $left, $right, $pivot)
     }
 }
 
-function mySort(&$items, $left, $right)
+/**
+ * @param list<int> $items
+ */
+function mySort(array &$items, int $left, int $right): void
 {
     $length = $right - $left + 1;
 
@@ -39,7 +47,10 @@ function mySort(&$items, $left, $right)
     mySort($items, $splitIndex, $right);
 }
 
-function quicksort(&$items)
+/**
+ * @param list<int> $items
+ */
+function quicksort(array &$items): void
 {
     mySort($items, 0, count($items) - 1);
 }

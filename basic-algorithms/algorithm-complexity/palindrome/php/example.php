@@ -1,6 +1,8 @@
 <?php
 
-function palindrome($string)
+declare(strict_types=1);
+
+function palindrome(string $string): bool
 {
     for ($i = 0; $i < (strlen($string) / 2); $i++) {
         if ($string[$i] != $string[strlen($string) - 1 - $i]) {

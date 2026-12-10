@@ -1,5 +1,8 @@
 <?php
 
+declare(strict_types=1);
+
+/** @var list<array{name: string, price: int, rating: float}> $products */
 $products = [
     ['name' => 'Телевизор', 'price' => 100000, 'rating' => 9.1],
     ['name' => 'Холодильник', 'price' => 20000, 'rating' => 8.3],
@@ -12,7 +15,11 @@ $products = [
     ['name' => 'Мультиварка', 'price' => 5000, 'rating' => 7.1],
 ];
 
-function compareByPrice($item1, $item2)
+/**
+ * @param array{name: string, price: int, rating: float} $item1
+ * @param array{name: string, price: int, rating: float} $item2
+ */
+function compareByPrice(array $item1, array $item2): int
 {
     if ($item1['price'] < $item2['price']) {
         return -1;
@@ -23,7 +30,11 @@ function compareByPrice($item1, $item2)
     }
 }
 
-function compareByRating($item1, $item2)
+/**
+ * @param array{name: string, price: int, rating: float} $item1
+ * @param array{name: string, price: int, rating: float} $item2
+ */
+function compareByRating(array $item1, array $item2): int
 {
     if ($item1['rating'] < $item2['rating']) {
         return -1;
@@ -34,7 +45,11 @@ function compareByRating($item1, $item2)
     }
 }
 
-function bubbleSort(&$items, $comparator)
+/**
+ * @param list<array{name: string, price: int, rating: float}> $items
+ * @param callable(array{name: string, price: int, rating: float}, array{name: string, price: int, rating: float}): int $comparator
+ */
+function bubbleSort(array &$items, callable $comparator): void
 {
     for ($limit = count($items) - 1; $limit > 0; $limit -= 1) {
         for ($i = 0; $i < $limit; $i += 1) {

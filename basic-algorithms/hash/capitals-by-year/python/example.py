@@ -17,7 +17,7 @@ capitals[856 // 20] = "Мадрид"
 capitals[1147 // 20] = "Москва"
 
 
-def get_city(year):
+def get_city(year: int) -> str | None:
     return capitals[year // 20]
 
 

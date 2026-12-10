@@ -1,4 +1,4 @@
-def get_minimum(items):
+def get_minimum(items: list[int]) -> int:
     minimum = items[0]
 
     for i in range(1, len(items)):

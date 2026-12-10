@@ -1,6 +1,3 @@
-from __future__ import annotations
-
-
 def bubble_count(items: list[int]) -> int:
     comparisons = 0
     for end in range(len(items) - 1, 0, -1):

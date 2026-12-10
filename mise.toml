@@ -30,6 +30,7 @@ dotnet = "10"
 "npm:oxfmt" = "latest"
 "npm:oxlint" = "latest"
 ruff = "latest"
+ty = "latest"
 mago = "latest"
 "github:google/google-java-format" = { version = "latest", asset_pattern = "google-java-format_{% if os() == 'macos' %}darwin{% else %}{{ os() }}{% endif %}-{% if arch() == 'x64' %}x86-64{% else %}{{ arch() }}{% endif %}" }
 golangci-lint = "latest"

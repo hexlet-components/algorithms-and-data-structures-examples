@@ -1,5 +1,5 @@
-def quick_sort(items):
-    def partition(items, left, right, pivot):
+def quick_sort(items: list[int]) -> None:
+    def partition(items: list[int], left: int, right: int, pivot: int) -> int:
         while True:
             while items[left] < pivot:
                 left += 1
@@ -14,7 +14,7 @@ def quick_sort(items):
             left += 1
             right -= 1
 
-    def quick_sort(items, left, right):
+    def quick_sort(items: list[int], left: int, right: int) -> None:
         length = right - left + 1
 
         if length < 2:

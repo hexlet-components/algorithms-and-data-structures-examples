@@ -1,4 +1,4 @@
-def remove_duplicates(items):
+def remove_duplicates(items: list[int]) -> None:
     visited = set()
     i = 0
     while i < len(items):
